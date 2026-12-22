@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色彩工坊 · 开发数据</title>
+<style>
+  :root { --bg:#f2f2f3; --card:#ffffff; --blue:#1a73e8; --label:#6b6b6b; --text:#222; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background:
+      repeating-linear-gradient(90deg, #f4f4f5 0 7px, #ececee 7px 8px);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--text);
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 40px; }
+  h1 { margin: 0 0 6px; font-size: 26px; color: var(--blue); letter-spacing: 1px; }
+  .sub { color: var(--label); font-size: 14px; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 22px 18px 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  }
+  .num { color: var(--blue); font-size: 42px; font-weight: 700; line-height: 1.1; }
+  .label { color: var(--label); font-size: 15px; margin-top: 10px; }
+  .extra { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .mini { background: var(--card); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 6px rgba(0,0,0,.05); }
+  .mini b { display: block; color: var(--blue); font-size: 22px; }
+  .mini span { color: var(--label); font-size: 13px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; color: var(--label); font-size: 14px; }
+  .refresh { color: var(--blue); background: none; border: none; font-size: 15px; cursor: pointer; padding: 6px 8px; }
+  .refresh:hover { text-decoration: underline; }
+  details { margin-top: 26px; background: var(--card); border-radius: 12px; padding: 14px 18px; box-shadow: 0 1px 6px rgba(0,0,0,.05); }
+  summary { cursor: pointer; color: var(--blue); font-size: 15px; }
+  pre { white-space: pre-wrap; color: #444; font-size: 13px; line-height: 1.7; }
+  @media (max-width: 520px) { .num { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>这些数字背后的努力</h1>
+  <div class="sub">色彩工坊 ColorStudio · 开发数据</div>
+  <div class="grid">
+      <div class="card"><div class="num" id="n0">1.8</div><div class="label" id="l0">跨度天数</div></div>
+      <div class="card"><div class="num" id="n1">3</div><div class="label" id="l1">实际开发天数</div></div>
+      <div class="card"><div class="num" id="n2">2,749</div><div class="label" id="l2">行代码</div></div>
+      <div class="card"><div class="num" id="n3">10</div><div class="label" id="l3">个版本迭代</div></div>
+      <div class="card"><div class="num" id="n4">8</div><div class="label" id="l4">轮集中打磨（近期）</div></div>
+      <div class="card"><div class="num" id="n5">15</div><div class="label" id="l5">条需求沟通</div></div>
+  </div>
+  <div class="extra" id="extra"></div>
+  <div class="foot">
+    <span>数据已同步至 <span id="updated">2026-12-22 12:06</span></span>
+    <button class="refresh" onclick="load()">↻ 刷新数据</button>
+  </div>
+  <details>
+    <summary>统计口径</summary>
+    <pre id="caliber"></pre>
+  </details>
+</div>
+<script>
+const DEFAULT_STATS = {"version": 2, "updated": "2026-12-22 12:06", "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）", "project": "色彩工坊 ColorStudio", "repo": "https://github.com/ODDSTEP/ColorStudio", "started_at": "2026-12-20 17:13", "last_version": "2.0", "days": 1.8, "active_days": 3, "code_lines": "2,749", "versions": 10, "fix_rounds": "8", "feedback": "15", "tool_calls": "775", "extra": [{"label": "次代码提交", "value": "12"}, {"label": "次工具调用", "value": "775"}, {"label": "个源文件", "value": "12"}, {"label": "万字交流", "value": "2.4"}], "caliber": {"days": "首次需求沟通 2026-12-20 17:13 至本文件 updated 时刻", "active_days": "有用户真实发言的自然日数（12-20 / 12-21 / 12-22）", "code_lines": "src/ 下 .java 源文件实测行数（wc -l 口径，不含资源与脚本；当前 12 个文件 2,749 行）", "versions": "git 提交中出现过的 versionName 数量（v1.1 → v2.0，共 10 个；对应 versionCode 2–11）", "fix_rounds": "v1.4 起集中打磨/迭代的提交数（v1.4 → v2.0，8 轮）", "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）", "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数", "commits": "ColorStudio 仓库全部提交数（12 次）", "note": "数字来自可复现静态统计，不估算、不冒充真机验证；更新数据时重新运行 scripts/gen_stats.py 即可。"}};
+function render(s) {
+  const cards = [
+    [String(s.days).replace(/\.0$/, ''), '跨度天数'],
+    [s.active_days, '实际开发天数'],
+    [s.code_lines, '行代码'],
+    [s.versions, '个版本迭代'],
+    [s.fix_rounds, '轮集中打磨（近期）'],
+    [s.feedback, '条需求沟通']
+  ];
+  document.querySelectorAll('.grid .card').forEach((el, i) => {
+    el.querySelector('.num').textContent = cards[i][0];
+    el.querySelector('.label').textContent = cards[i][1];
+  });
+  const extra = document.getElementById('extra');
+  extra.innerHTML = '';
+  (s.extra || []).forEach(e => {
+    const d = document.createElement('div');
+    d.className = 'mini';
+    d.innerHTML = '<b></b><span></span>';
+    d.querySelector('b').textContent = e.value;
+    d.querySelector('span').textContent = e.label;
+    extra.appendChild(d);
+  });
+  document.getElementById('updated').textContent = s.updated;
+  document.getElementById('caliber').textContent = Object.values(s.caliber || {}).join('\n');
+}
+function load() {
+  fetch('dev_stats.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(render)
+    .catch(() => render(DEFAULT_STATS));
+}
+render(DEFAULT_STATS);
+</script>
+</body>
+</html>
