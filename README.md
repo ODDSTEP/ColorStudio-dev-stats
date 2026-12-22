@@ -4,7 +4,7 @@
 
 - 项目仓库：[ODDSTEP/ColorStudio](https://github.com/ODDSTEP/ColorStudio)
 - 数据文件：[`dev_stats.json`](dev_stats.json)（可直接拉取，供数据页 / App 展示）
-- 数据页：[`index.html`](index.html)（内联当前数字，可直接打开；也可配合 `dev_stats.json` 刷新）
+- 数据页：[`index.html`](index.html)（在线版：https://oddstep.github.io/ColorStudio-dev-stats/ ）
 - 开发记录：[`CHANGELOG.md`](CHANGELOG.md)（逐版本时间线与每次提交明细）
 - 历史快照：[`history.json`](history.json)（每次同步追加一条）
 
