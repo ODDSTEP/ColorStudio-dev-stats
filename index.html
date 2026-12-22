@@ -41,16 +41,16 @@
   <h1>这些数字背后的努力</h1>
   <div class="sub">色彩工坊 ColorStudio · 开发数据</div>
   <div class="grid">
-      <div class="card"><div class="num" id="n0">1.8</div><div class="label" id="l0">跨度天数</div></div>
+      <div class="card"><div class="num" id="n0">2.1</div><div class="label" id="l0">跨度天数</div></div>
       <div class="card"><div class="num" id="n1">3</div><div class="label" id="l1">实际开发天数</div></div>
       <div class="card"><div class="num" id="n2">2,749</div><div class="label" id="l2">行代码</div></div>
-      <div class="card"><div class="num" id="n3">10</div><div class="label" id="l3">个版本迭代</div></div>
-      <div class="card"><div class="num" id="n4">7</div><div class="label" id="l4">轮集中打磨（近期）</div></div>
-      <div class="card"><div class="num" id="n5">15</div><div class="label" id="l5">条需求沟通</div></div>
+      <div class="card"><div class="num" id="n3">11</div><div class="label" id="l3">个版本迭代</div></div>
+      <div class="card"><div class="num" id="n4">8</div><div class="label" id="l4">轮集中打磨（近期）</div></div>
+      <div class="card"><div class="num" id="n5">18</div><div class="label" id="l5">条需求沟通</div></div>
   </div>
   <div class="extra" id="extra"></div>
   <div class="foot">
-    <span>数据已同步至 <span id="updated">2026-12-22 12:18</span></span>
+    <span>数据已同步至 <span id="updated">2026-12-22 18:28</span></span>
     <button class="refresh" onclick="load()">↻ 刷新数据</button>
   </div>
   <details>
@@ -59,7 +59,7 @@
   </details>
 </div>
 <script>
-const DEFAULT_STATS = {"version": 5, "updated": "2026-12-22 12:18", "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）", "project": "色彩工坊 ColorStudio", "repo": "https://github.com/ODDSTEP/ColorStudio", "started_at": "2026-12-20 17:13", "last_version": "2.0", "days": 1.8, "active_days": 3, "code_lines": "2,749", "versions": 10, "fix_rounds": "7", "feedback": "15", "tool_calls": "802", "extra": [{"label": "次代码提交", "value": "15"}, {"label": "次工具调用", "value": "802"}, {"label": "个源文件", "value": "12"}, {"label": "万字交流", "value": "2.4"}], "caliber": {"days": "首次需求沟通 2026-12-20 17:13 至本文件 updated 时刻", "active_days": "有用户真实发言的自然日数（12-20 / 12-21 / 12-22）", "code_lines": "src/ 下 .java 源文件实测行数（wc -l 口径，不含资源与脚本；当前 12 个文件 2,749 行）", "versions": "git 提交中出现过的 versionName 数量（v1.1 → v2.0，共 10 个；对应 versionCode 2–11）", "fix_rounds": "v1.4 起带版本号递增的集中打磨/迭代提交数（v1.4 → v2.0，7 轮）", "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）", "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数", "commits": "ColorStudio 仓库全部提交数（15 次）", "note": "数字来自可复现静态统计，不估算、不冒充真机验证；更新数据时重新运行 scripts/gen_stats.py 即可。"}};
+const DEFAULT_STATS = {"version": 6, "updated": "2026-12-22 18:28", "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）", "project": "色彩工坊 ColorStudio", "repo": "https://github.com/ODDSTEP/ColorStudio", "started_at": "2026-12-20 17:13", "last_version": "2.0.1", "days": 2.1, "active_days": 3, "code_lines": "2,749", "versions": 11, "fix_rounds": "8", "feedback": "18", "tool_calls": "859", "extra": [{"label": "次代码提交", "value": "16"}, {"label": "次工具调用", "value": "859"}, {"label": "个源文件", "value": "12"}, {"label": "万字交流", "value": "2.9"}], "caliber": {"days": "首次需求沟通 2026-12-20 17:13 至本文件 updated 时刻", "active_days": "有用户真实发言的自然日数（12-20 / 12-21 / 12-22）", "code_lines": "src/ 下 .java 源文件实测行数（wc -l 口径，不含资源与脚本；当前 12 个文件 2,749 行）", "versions": "git 提交中出现过的 versionName 数量（v1.1 → v2.0.1，共 11 个；对应 versionCode 2–12）", "fix_rounds": "v1.4 起带版本号递增的集中打磨/迭代提交数（v1.4 → v2.0.1，8 轮）", "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）", "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数", "commits": "ColorStudio 仓库全部提交数（16 次）", "note": "数字来自可复现静态统计，不估算、不冒充真机验证；更新数据时重新运行 scripts/gen_stats.py 即可。"}};
 function render(s) {
   const cards = [
     [String(s.days).replace(/\.0$/, ''), '跨度天数'],
