@@ -164,7 +164,16 @@ def build_stats(repo, session_path, now):
         if c["version"] == FIX_ROUNDS_FROM:
             fix_from_idx = i
             break
-    fix_rounds = len(commits) - fix_from_idx if fix_from_idx is not None else 0
+    # 只数带版本号递增的迭代提交（排除 docs/chore 等非版本提交）
+    if fix_from_idx is not None:
+        seen_v = set()
+        fix_rounds = 0
+        for c in commits[fix_from_idx:]:
+            if c["version"] and c["version"] not in seen_v:
+                seen_v.add(c["version"])
+                fix_rounds += 1
+    else:
+        fix_rounds = 0
     fix_first_ver = commits[fix_from_idx]["version"] if fix_from_idx is not None else "-"
     last_ver = versions[-1] if versions else "-"
 
@@ -197,7 +206,7 @@ def build_stats(repo, session_path, now):
             "active_days": "有用户真实发言的自然日数（" + " / ".join(a[5:] for a in active_list) + "）",
             "code_lines": f"src/ 下 .java 源文件实测行数（wc -l 口径，不含资源与脚本；当前 {files} 个文件 {loc:,} 行）",
             "versions": f"git 提交中出现过的 versionName 数量（v1.1 → v{last_ver}，共 {len(versions)} 个；对应 versionCode 2–{commits[-1]['version_code'] or '?'}）",
-            "fix_rounds": f"v{FIX_ROUNDS_FROM} 起集中打磨/迭代的提交数（v{fix_first_ver} → v{last_ver}，{fix_rounds} 轮）",
+            "fix_rounds": f"v{FIX_ROUNDS_FROM} 起带版本号递增的集中打磨/迭代提交数（v{fix_first_ver} → v{last_ver}，{fix_rounds} 轮）",
             "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）",
             "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数",
             "commits": f"ColorStudio 仓库全部提交数（{len(commits)} 次）",

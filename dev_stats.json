@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updated": "2026-12-22 12:06",
+  "version": 4,
+  "updated": "2026-12-22 12:13",
   "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）",
   "project": "色彩工坊 ColorStudio",
   "repo": "https://github.com/ODDSTEP/ColorStudio",
@@ -10,17 +10,17 @@
   "active_days": 3,
   "code_lines": "2,749",
   "versions": 10,
-  "fix_rounds": "8",
+  "fix_rounds": "7",
   "feedback": "15",
-  "tool_calls": "775",
+  "tool_calls": "793",
   "extra": [
     {
       "label": "次代码提交",
-      "value": "12"
+      "value": "14"
     },
     {
       "label": "次工具调用",
-      "value": "775"
+      "value": "793"
     },
     {
       "label": "个源文件",
@@ -36,10 +36,10 @@
     "active_days": "有用户真实发言的自然日数（12-20 / 12-21 / 12-22）",
     "code_lines": "src/ 下 .java 源文件实测行数（wc -l 口径，不含资源与脚本；当前 12 个文件 2,749 行）",
     "versions": "git 提交中出现过的 versionName 数量（v1.1 → v2.0，共 10 个；对应 versionCode 2–11）",
-    "fix_rounds": "v1.4 起集中打磨/迭代的提交数（v1.4 → v2.0，8 轮）",
+    "fix_rounds": "v1.4 起带版本号递增的集中打磨/迭代提交数（v1.4 → v2.0，7 轮）",
     "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）",
     "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数",
-    "commits": "ColorStudio 仓库全部提交数（12 次）",
+    "commits": "ColorStudio 仓库全部提交数（14 次）",
     "note": "数字来自可复现静态统计，不估算、不冒充真机验证；更新数据时重新运行 scripts/gen_stats.py 即可。"
   }
 }
