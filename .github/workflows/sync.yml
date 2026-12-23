@@ -1,0 +1,49 @@
+name: sync-dev-stats
+
+on:
+  schedule:
+    - cron: '0 22 * * *'   # 每天 06:00（北京时间）自动同步主仓库
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout stats repo
+        uses: actions/checkout@v4
+        with:
+          path: stats
+          fetch-depth: 1
+
+      - name: Checkout ColorStudio main repo
+        uses: actions/checkout@v4
+        with:
+          repository: ODDSTEP/ColorStudio
+          path: repo
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate dev stats and page
+        working-directory: stats
+        run: |
+          python scripts/gen_stats.py --repo ../repo --out . --no-session
+          python scripts/gen_page.py
+
+      - name: Commit and push if changed
+        working-directory: stats
+        run: |
+          git config user.name "ODDSTEP"
+          git config user.email "123931843+ODDSTEP@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: 自动同步开发数据"
+            git push
+          fi

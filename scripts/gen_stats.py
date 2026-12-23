@@ -129,7 +129,7 @@ def parse_session(path, start_epoch):
     return {"feedback": feedback, "tool_calls": tool_calls, "chars": chars, "days": sorted(days)}
 
 
-def build_stats(repo, session_path, now):
+def build_stats(repo, session_path, now, prev=None, no_session=False):
     commits = git_commits(repo)
     if not commits:
         raise SystemExit("仓库没有提交记录")
@@ -137,7 +137,7 @@ def build_stats(repo, session_path, now):
     start_epoch = start.timestamp()
     days = round((now - start).total_seconds() / 86400.0, 1)
 
-    sess = parse_session(session_path, start_epoch)
+    sess = None if no_session else parse_session(session_path, start_epoch)
     if sess and sess["feedback"] > 0:
         feedback = sess["feedback"]
         tool_calls = sess["tool_calls"]
@@ -146,11 +146,12 @@ def build_stats(repo, session_path, now):
         chars = sess["chars"]
         have_session = True
     else:
-        feedback = 0
-        tool_calls = 0
-        active_list = sorted({c["date"][:10] for c in commits})
-        active_days = len(active_list)
-        chars = 0
+        prev = prev or {}
+        feedback = int(str(prev.get("feedback", "0")).replace(",", "") or 0)
+        tool_calls = int(str(prev.get("tool_calls", "0")).replace(",", "") or 0)
+        chars = int(str(prev.get("chars", "0")).replace(",", "") or 0)
+        active_list = sorted(set(prev.get("caliber", {}).get("active_dates", []))) if prev.get("caliber", {}).get("active_dates") else sorted({c["date"][:10] for c in commits})
+        active_days = int(prev.get("active_days", len(active_list)) or len(active_list))
         have_session = False
 
     loc, files = code_lines(repo)
@@ -441,6 +442,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="../ColorStudio", help="ColorStudio 仓库路径")
     ap.add_argument("--session", default=None, help="开发会话 jsonl 路径（可选，用于统计需求沟通/工具调用）")
+    ap.add_argument("--no-session", action="store_true", help="忽略会话，会话类指标沿用上次快照")
     ap.add_argument("--out", default=".", help="统计仓库输出目录")
     args = ap.parse_args()
 
@@ -449,24 +451,26 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     now = datetime.datetime.now()
-    stats, commits, versions = build_stats(repo, args.session, now)
-
     stats_path = os.path.join(out_dir, "dev_stats.json")
+    old = {}
     if os.path.exists(stats_path):
         try:
             with open(stats_path, "r", encoding="utf-8") as f:
                 old = json.load(f)
-            stats["version"] = int(old.get("version", 1)) + 1
         except Exception:
-            pass
+            old = {}
+    stats, commits, versions = build_stats(repo, args.session, now, prev=old,
+                                           no_session=args.no_session)
+    if old:
+        stats["version"] = int(old.get("version", 1)) + 1
     with open(stats_path, "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
     write_changelog(commits, versions, out_dir)
     update_readme(stats, out_dir)
-    write_index(stats, out_dir)
     append_history(stats, out_dir)
+    # 页面由 scripts/gen_page.py 统一渲染，避免两套页面模板并存
 
     print("统计已生成：")
     print(f"  跨度天数 {stats['days']} | 实际开发天数 {stats['active_days']} | 代码行数 {stats['code_lines']} | "

@@ -1,0 +1,14 @@
+{
+  "project": "色彩工坊 ColorStudio",
+  "repo_url": "https://github.com/ODDSTEP/ColorStudio",
+  "stats_repo_url": "https://github.com/ODDSTEP/ColorStudio-dev-stats",
+  "page_url": "https://oddstep.github.io/ColorStudio-dev-stats/",
+  "icon": "assets/icon.png",
+  "icon_alt": "色彩工坊",
+  "code_label": "行 Java 代码",
+  "version_label": "个版本迭代",
+  "feedback_label": "条需求沟通",
+  "tool_calls_label": "次工具调用",
+  "version_short": "版本迭代",
+  "feedback_short": "需求沟通"
+}

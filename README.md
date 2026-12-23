@@ -48,11 +48,14 @@ python3 scripts/gen_stats.py \
   --repo ../ColorStudio \
   --session ~/.codebuddy/projects/workspace/<session>.jsonl \
   --out .
+python3 scripts/gen_page.py
 ```
 
 - `--repo`：本机 ColorStudio 仓库路径（默认 `../ColorStudio`）
-- `--session`：CodeBuddy 开发会话记录 JSONL（可选；不传时需求沟通 / 工具调用记为 0，实际开发天数退回按提交日期统计）
-- 脚本会同时更新 `dev_stats.json`、`CHANGELOG.md`、`README.md` 的统计表、`index.html`、`history.json`
+- `--session`：CodeBuddy 开发会话记录 JSONL（可选；不传或加 `--no-session` 时需求沟通 / 工具调用沿用上次快照，不清零）
+- `gen_stats.py` 更新 `dev_stats.json`、`CHANGELOG.md`、`README.md` 统计表、`history.json`
+- `gen_page.py` 按 `stats_config.json` 把已有统计渲染成 `index.html`（页面风格与 LyricForge-dev-stats 一致，不重算数字）
+- GitHub Actions 每天 06:00（北京时间）自动同步主仓库并重新渲染页面，也可手动触发
 
 ## 数据格式（dev_stats.json 节选）
 
