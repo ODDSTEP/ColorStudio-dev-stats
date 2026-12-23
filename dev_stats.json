@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "updated": "2026-12-23 11:30",
+  "version": 9,
+  "updated": "2026-12-23 11:38",
   "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）",
   "project": "色彩工坊 ColorStudio",
   "repo": "https://github.com/ODDSTEP/ColorStudio",
@@ -11,16 +11,16 @@
   "code_lines": "2,749",
   "versions": 12,
   "fix_rounds": "9",
-  "feedback": "23",
-  "tool_calls": "1,252",
+  "feedback": "24",
+  "tool_calls": "1,267",
   "extra": [
     {
       "label": "次代码提交",
-      "value": "18"
+      "value": "19"
     },
     {
       "label": "次工具调用",
-      "value": "1,252"
+      "value": "1,267"
     },
     {
       "label": "个源文件",
@@ -39,7 +39,7 @@
     "fix_rounds": "v1.4 起带版本号递增的集中打磨/迭代提交数（v1.4 → v2.0.2，9 轮）",
     "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）",
     "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数",
-    "commits": "ColorStudio 仓库全部提交数（18 次）",
+    "commits": "ColorStudio 仓库全部提交数（19 次）",
     "note": "数字来自可复现静态统计，不估算、不冒充真机验证；更新数据时重新运行 scripts/gen_stats.py 即可。"
   }
 }

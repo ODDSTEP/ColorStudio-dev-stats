@@ -46,11 +46,11 @@
       <div class="card"><div class="num" id="n2">2,749</div><div class="label" id="l2">行代码</div></div>
       <div class="card"><div class="num" id="n3">12</div><div class="label" id="l3">个版本迭代</div></div>
       <div class="card"><div class="num" id="n4">9</div><div class="label" id="l4">轮集中打磨（近期）</div></div>
-      <div class="card"><div class="num" id="n5">23</div><div class="label" id="l5">条需求沟通</div></div>
+      <div class="card"><div class="num" id="n5">24</div><div class="label" id="l5">条需求沟通</div></div>
   </div>
   <div class="extra" id="extra"></div>
   <div class="foot">
-    <span>数据已同步至 <span id="updated">2026-12-23 11:30</span></span>
+    <span>数据已同步至 <span id="updated">2026-12-23 11:38</span></span>
     <button class="refresh" onclick="load()">↻ 刷新数据</button>
   </div>
   <details>
@@ -59,7 +59,7 @@
   </details>
 </div>
 <script>
-const DEFAULT_STATS = {"version": 8, "updated": "2026-12-23 11:30", "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）", "project": "色彩工坊 ColorStudio", "repo": "https://github.com/ODDSTEP/ColorStudio", "started_at": "2026-12-20 17:13", "last_version": "2.0.2", "days": 2.8, "active_days": 4, "code_lines": "2,749", "versions": 12, "fix_rounds": "9", "feedback": "23", "tool_calls": "1,252", "extra": [{"label": "次代码提交", "value": "18"}, {"label": "次工具调用", "value": "1,252"}, {"label": "个源文件", "value": "12"}, {"label": "万字交流", "value": "4.2"}], "caliber": {"days": "首次需求沟通 2026-12-20 17:13 至本文件 updated 时刻", "active_days": "有用户真实发言的自然日数（12-20 / 12-21 / 12-22 / 12-23）", "code_lines": "src/ 下 .java 源文件实测行数（wc -l 口径，不含资源与脚本；当前 12 个文件 2,749 行）", "versions": "git 提交中出现过的 versionName 数量（v1.1 → v2.0.2，共 12 个；对应 versionCode 2–13）", "fix_rounds": "v1.4 起带版本号递增的集中打磨/迭代提交数（v1.4 → v2.0.2，9 轮）", "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）", "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数", "commits": "ColorStudio 仓库全部提交数（18 次）", "note": "数字来自可复现静态统计，不估算、不冒充真机验证；更新数据时重新运行 scripts/gen_stats.py 即可。"}};
+const DEFAULT_STATS = {"version": 9, "updated": "2026-12-23 11:38", "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）", "project": "色彩工坊 ColorStudio", "repo": "https://github.com/ODDSTEP/ColorStudio", "started_at": "2026-12-20 17:13", "last_version": "2.0.2", "days": 2.8, "active_days": 4, "code_lines": "2,749", "versions": 12, "fix_rounds": "9", "feedback": "24", "tool_calls": "1,267", "extra": [{"label": "次代码提交", "value": "19"}, {"label": "次工具调用", "value": "1,267"}, {"label": "个源文件", "value": "12"}, {"label": "万字交流", "value": "4.2"}], "caliber": {"days": "首次需求沟通 2026-12-20 17:13 至本文件 updated 时刻", "active_days": "有用户真实发言的自然日数（12-20 / 12-21 / 12-22 / 12-23）", "code_lines": "src/ 下 .java 源文件实测行数（wc -l 口径，不含资源与脚本；当前 12 个文件 2,749 行）", "versions": "git 提交中出现过的 versionName 数量（v1.1 → v2.0.2，共 12 个；对应 versionCode 2–13）", "fix_rounds": "v1.4 起带版本号递增的集中打磨/迭代提交数（v1.4 → v2.0.2，9 轮）", "feedback": "开发会话中项目期间用户真实发言条数（已剔除系统注入、任务通知、会话摘要，按前 120 字去重）", "tool_calls": "开发会话中项目开始后的工具调用（function_call）次数", "commits": "ColorStudio 仓库全部提交数（19 次）", "note": "数字来自可复现静态统计，不估算、不冒充真机验证；更新数据时重新运行 scripts/gen_stats.py 即可。"}};
 function render(s) {
   const cards = [
     [String(s.days).replace(/\.0$/, ''), '跨度天数'],
