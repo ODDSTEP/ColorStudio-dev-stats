@@ -1,12 +1,12 @@
 {
-  "version": 9,
-  "updated": "2026-12-23 11:38",
+  "version": 10,
+  "updated": "2026-12-24 02:08",
   "source": "ColorStudio 仓库 git 历史 + 本机开发会话记录（由 scripts/gen_stats.py 生成，可复现）",
   "project": "色彩工坊 ColorStudio",
   "repo": "https://github.com/ODDSTEP/ColorStudio",
   "started_at": "2026-12-20 17:13",
   "last_version": "2.0.2",
-  "days": 2.8,
+  "days": 3.4,
   "active_days": 4,
   "code_lines": "2,749",
   "versions": 12,
@@ -25,10 +25,6 @@
     {
       "label": "个源文件",
       "value": "12"
-    },
-    {
-      "label": "万字交流",
-      "value": "4.2"
     }
   ],
   "caliber": {
